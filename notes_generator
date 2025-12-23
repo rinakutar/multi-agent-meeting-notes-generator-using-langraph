@@ -1,0 +1,78 @@
+# define shared state
+
+from typing import TypeDict, Annotated, List
+import operator
+
+class MeetingState(TypeDict):
+      audio_path: str
+      raw_transcript: str
+      cleaned_transcript: str
+      summary: str
+      action_items: List[str]
+      reviewed_notes: str
+      route: str
+
+      quality_score: float
+      needs_resummarize: bool
+
+# initialize state
+
+initial_state = MeetingState( audio_path= ".wav", raw_transcript="", cleaned_transcript="", summary="", action_items=[], reviewed_notes="", route="start", quality_score=0.0, needs_resummarize=False,)
+
+# implement each agent node
+
+from langgraph.graph import Stategraph
+from langcgain_openai import ChatOpenAI
+
+llm = ChatOpenAI(model="gpt-40-mini")
+
+def noise_clean_agent(state: MeetingState)-> MeetingState:
+    audio_path = state["audio_path"]
+    raw_transcript = transcribe_audio(audio_path)
+    state["raw_transcript"] = raw_transcript
+
+    prompt = f(cleaned = llm.invoke(prompt).content, state["cleaned_transcript"] = cleaned)
+         
+    state["quality_score"] = min(1.0, len(cleaned) / 5000.0)
+    state["route"] = "good" if state["quality_score"] > 0.5 else "bad"
+
+# summary agent
+
+def summary_agent(state: MeetingState) -> MeetingState:
+    cleaned = state["cleaned_transcript"]
+    prompt = f(summary = llm.invoke(prompt).content, state["summary"] = summary)
+    return state
+
+# action item extractor agent
+
+def action_item_agent(state: MeetingState) -> MeetingState:
+    cleaned = state["cleaned_transcript"]
+    promt = f( ai_text = llm.invoke(prompt).content, state["action_items"] = [ai_text]
+    return state
+
+# review agent
+
+def review_agent( state: MeetingState) -> MeetingState:
+    summary = state["summary"]
+    action_items_text = "\n.join(state
+           
+              
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
